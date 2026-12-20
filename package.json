@@ -1,0 +1,33 @@
+{
+  "name": "pc-performance-monitor",
+  "version": "1.0.0",
+  "description": "Windows PC performance monitor",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "systeminformation": "^5.27.7"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.pcmonitor.desktop",
+    "productName": "PC Performance Monitor",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "preload.js", "index.html", "renderer.js", "style.css", "node_modules/systeminformation/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "artifactName": "PC-Performance-Monitor-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}

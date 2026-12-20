@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电脑性能监测器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <div class="eyebrow">SYSTEM DASHBOARD</div>
+        <h1>电脑性能监测器</h1>
+        <p id="system-name">正在读取系统信息…</p>
+      </div>
+      <div class="status"><span class="pulse"></span> 实时监测中 <small id="updated">--:--:--</small></div>
+    </header>
+
+    <section class="cards">
+      <article class="metric-card">
+        <div class="metric-head"><span>处理器 CPU</span><span class="chip">PROCESSOR</span></div>
+        <div class="value"><strong id="cpu-value">--</strong><span>%</span></div>
+        <div class="meter"><i id="cpu-bar"></i></div>
+        <div class="sub" id="cpu-name">读取处理器…</div>
+        <div class="mini-title">核心负载</div><div id="cores" class="core-grid"></div>
+      </article>
+      <article class="metric-card">
+        <div class="metric-head"><span>内存 RAM</span><span class="chip">MEMORY</span></div>
+        <div class="value"><strong id="ram-value">--</strong><span>%</span></div>
+        <div class="meter"><i id="ram-bar"></i></div>
+        <div class="sub" id="ram-detail">-- / --</div>
+        <div class="mini-title">可用内存</div><div class="big-sub" id="ram-free">--</div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>磁盘使用情况</h2><p>各分区容量与使用率</p></div><span class="chip">STORAGE</span></div>
+      <div id="disks" class="disk-list"><div class="empty">正在读取磁盘信息…</div></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head"><div><h2>网络活动</h2><p>当前网络接口的实时传输速率</p></div><span class="chip">NETWORK</span></div>
+      <div id="network" class="network-list"><div class="empty">正在读取网络信息…</div></div>
+    </section>
+
+    <section class="panel hardware">
+      <div class="section-head"><div><h2>硬件信息</h2><p>系统识别到的主要硬件</p></div><span class="chip">HARDWARE</span></div>
+      <div class="hardware-grid">
+        <div><label>处理器</label><p id="hw-cpu">--</p></div>
+        <div><label>显卡</label><p id="hw-gpu">--</p></div>
+        <div><label>CPU 温度</label><p id="hw-temp">暂不可用</p></div>
+        <div><label>操作系统</label><p id="hw-os">--</p></div>
+      </div>
+    </section>
+    <footer>数据每 2 秒刷新一次 · 部分硬件（尤其温度与显卡）可能因驱动或权限而无法读取</footer>
+  </div>
+  <script src="renderer.js"></script>
+</body>
+</html>
